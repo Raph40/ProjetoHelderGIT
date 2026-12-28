@@ -16,30 +16,6 @@ Este projeto disponibiliza uma interface web para organizar e participar em even
 - **Werkzeug** – Proteção e codificação de palavras-passe.
 - **QR Code** – Geração de códigos QR.
 
-## Instalação e execução
-
-### 1. Instalar as dependências
-
-```bash
-pip install -r requirements.txt
-```
-
-> **Nota:** O ficheiro `requirements.txt` não está incluído no código-fonte original.
-
-### 2. Configurar o MongoDB
-
-Garantir que existe uma instância do MongoDB em execução no endereço:
-
-```text
-localhost:27017
-```
-
-### 3. Executar a aplicação
-
-```bash
-python Serviços.py
-```
-
 ## Estrutura do projeto
 
 ```text

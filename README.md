@@ -1,4 +1,4 @@
-# ProjetoHelderGIT
+# Gestão de Eventos
 
 Uma aplicação Python para gerir eventos, participantes e gerar certificados.
 

@@ -1,27 +1,68 @@
 # Gestão de Eventos
 
-Uma aplicação Python para gerir eventos, participantes e gerar certificados.
+Uma aplicação web desenvolvida em Python para a gestão de eventos, atividades e participantes, com geração de certificados de participação em formato PDF.
 
-Este projeto disponibiliza uma interface web para organizar e participar em eventos. Permite aos utilizadores registar-se, iniciar sessão, consultar eventos, comprar bilhetes e descarregar certificados de participação. Os organizadores podem criar, editar e gerir eventos, bem como as respetivas atividades.
+A aplicação permite que alunos consultem eventos disponíveis, adquiram bilhetes, participem em atividades e obtenham certificados. Os organizadores podem criar, editar e gerir os seus eventos, incluindo as respetivas atividades e participantes.
 
 ## Tecnologias utilizadas
 
-- **Python**
-- **Flask** – Framework web.
-- **PyMongo** – Driver para MongoDB.
-- **ReportLab** – Geração de documentos PDF.
-- **Fitz** – Manipulação de documentos PDF.
-- **Transformers** – Análise de sentimentos.
-- **Googletrans** – Tradução.
-- **Werkzeug** – Proteção e codificação de palavras-passe.
-- **QR Code** – Geração de códigos QR.
+| Tecnologia | Utilização |
+|---|---|
+| Python | Linguagem de programação |
+| Flask | Desenvolvimento da aplicação web |
+| Flask-Login | Autenticação e gestão de sessões |
+| MongoDB | Base de dados NoSQL |
+| PyMongo | Ligação e interação com MongoDB |
+| ReportLab | Geração de documentos PDF |
+| PyMuPDF (Fitz) | Manipulação e extração de conteúdo de PDFs |
+| Transformers | Análise de sentimentos |
+| PyTorch | Suporte aos modelos de inteligência artificial |
+| Googletrans | Tradução de conteúdos |
+| Werkzeug | Proteção de palavras-passe |
+| QR Code | Geração de códigos QR |
+| Pillow | Processamento de imagens |
+
+## Funcionalidades principais
+
+### Gestão de utilizadores
+- Registo e autenticação de utilizadores.
+- Diferenciação entre alunos e organizadores.
+- Controlo de acesso de acordo com o tipo de utilizador.
+- Proteção de palavras-passe através de hashing.
+
+### Gestão de eventos
+- Criação e edição de eventos.
+- Definição de datas, capacidade e condições de participação.
+- Associação de atividades aos eventos.
+- Remoção de eventos.
+- Importação de eventos através de ficheiros CSV.
+
+### Gestão de participantes
+- Registo de participantes nos eventos.
+- Emissão de bilhetes com códigos de acesso.
+- Validação da entrada nos eventos.
+- Controlo da capacidade dos eventos.
+- Registo de comentários dos participantes.
+
+### Certificados e documentos PDF
+- Geração de certificados de participação.
+- Descarregamento de certificados em formato PDF.
+- Tradução de documentos para outros idiomas.
+- Geração de códigos QR associados aos eventos.
+
+### Análise de sentimentos
+- Análise automática dos comentários dos participantes através de modelos Transformers.
+- Classificação dos comentários numa escala de 1 a 5 estrelas.
+- Geração de mensagens de resposta de acordo com a classificação obtida.
 
 ## Estrutura do projeto
 
 ```text
-.
+ProjetoHelderGIT/
+│
 ├── static/
 │   └── styles.css
+│
 ├── templates/
 │   ├── AdicionarEventos.html
 │   ├── ComprarBilhete.html
@@ -34,58 +75,97 @@ Este projeto disponibiliza uma interface web para organizar e participar em even
 │   ├── index_organizador.html
 │   ├── login.html
 │   └── register.html
+│
 ├── AtividadesOOP.py
 ├── Connects.py
 ├── CriarPDF.py
 ├── EventosOOP.py
 ├── ParticipanteOOP.py
 ├── QRparaPDF.py
-└── Serviços.py
+├── Serviços.py
+└── requirements.txt
 ```
 
-## Principais funcionalidades e conceitos
+## Organização do código
 
-### Gestão de eventos
-**Ficheiros:** `EventosOOP.py`, `Serviços.py`
+| Ficheiro | Responsabilidade |
+|---|---|
+| `Serviços.py` | Aplicação Flask, rotas, autenticação e operações sobre os eventos e utilizadores. |
+| `Connects.py` | Estabelecimento e gestão da ligação à base de dados MongoDB. |
+| `EventosOOP.py` | Classe `Evento` e respetiva gestão de propriedades e atividades. |
+| `AtividadesOOP.py` | Classe `Atividades` e gestão das atividades associadas aos eventos. |
+| `ParticipanteOOP.py` | Classe `Participante`, validação de dados e geração de códigos de acesso. |
+| `CriarPDF.py` | Criação e manipulação de certificados e documentos PDF. |
+| `QRparaPDF.py` | Geração de documentos PDF com integração de códigos QR. |
 
-A classe `Evento` representa um evento e contém propriedades como nome, descrição, datas, capacidade e atividades associadas.
+## Instalação e execução
 
-O ficheiro `Serviços.py` é responsável pela criação, consulta e alteração dos eventos na base de dados MongoDB.
+### Pré-requisitos
 
-### Autenticação e gestão de utilizadores
-**Ficheiro:** `Serviços.py`
+- Python instalado.
+- MongoDB instalado e em execução.
 
-É utilizado o Flask-Login para gerir a autenticação dos utilizadores.
+### 1. Clonar o repositório
 
-A aplicação contempla dois tipos de utilizadores:
+```bash
+git clone https://github.com/Raph40/ProjetoHelderGIT.git
+```
 
-- **Aluno:** Pode consultar eventos, participar e adquirir bilhetes.
-- **Organizador:** Pode criar, editar e gerir eventos e respetivas atividades.
+Entrar na pasta do projeto:
 
-A proteção das palavras-passe é feita através do Werkzeug.
+```bash
+cd ProjetoHelderGIT
+```
 
-### Geração de certificados em PDF
-**Ficheiros:** `CriarPDF.py`, `QRparaPDF.py`
+### 2. Criar um ambiente virtual
 
-A aplicação disponibiliza funcionalidades para gerar certificados de participação em formato PDF.
+```bash
+python -m venv venv
+```
 
-- `CriarPDF.py` utiliza Fitz para criar certificados com disposições específicas.
-- `QRparaPDF.py` utiliza ReportLab para gerar documentos PDF e integrar códigos QR.
+Ativar o ambiente virtual:
 
-### Ligação à base de dados
-**Ficheiros:** `Connects.py`, `Serviços.py`
+**Windows:**
+```bash
+venv\Scripts\activate
+```
 
-A classe `Conexao`, definida em `Connects.py`, estabelece e gere a ligação à base de dados MongoDB.
+**Linux:**
+```bash
+source venv/bin/activate
+```
 
-O ficheiro `Serviços.py` utiliza esta ligação para executar operações CRUD (criação, consulta, atualização e eliminação de dados).
+### 3. Instalar as dependências
 
-### Gestão de participantes
-**Ficheiros:** `ParticipanteOOP.py`, `Serviços.py`
+```bash
+pip install -r requirements.txt
+```
 
-A classe `Participante` representa um participante e contém informações como nome, idade, NIF e número de telefone.
+### 4. Configurar a base de dados
 
-Inclui também funcionalidades para gerar códigos de acesso e gerir comentários, sendo aplicada análise de sentimentos aos comentários através da biblioteca Transformers.
+A aplicação utiliza MongoDB e estabelece a ligação através do seguinte endereço:
+
+```text
+mongodb://localhost:27017/
+```
+
+A base de dados utilizada é `Eventos_Helder`, com as seguintes coleções:
+
+- `collEventos`
+- `collUtilizadores`
+
+### 5. Executar a aplicação
+
+```bash
+python Serviços.py
+```
+
+Após iniciar a aplicação, esta ficará disponível através do endereço local apresentado pelo Flask, normalmente:
+
+```text
+http://127.0.0.1:5000
+```
 
 ## Licença
 
-Este projeto não inclui um ficheiro `LICENSE`. Consequentemente, não está especificada qualquer licença para a utilização, modificação ou distribuição do código-fonte.
+Este repositório não contém um ficheiro `LICENSE`. A utilização, modificação e distribuição do código não estão abrangidas por uma licença explícita.

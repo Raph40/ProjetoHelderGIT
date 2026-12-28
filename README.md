@@ -77,11 +77,6 @@ A aplicação disponibiliza funcionalidades para gerar certificados de participa
 
 A classe `Conexao`, definida em `Connects.py`, estabelece e gere a ligação à base de dados MongoDB.
 
-São utilizadas as seguintes coleções:
-
-- `TrabalhoHelder_Eventos`
-- `TrabalhoHelder_Utilizadores`
-
 O ficheiro `Serviços.py` utiliza esta ligação para executar operações CRUD (criação, consulta, atualização e eliminação de dados).
 
 ### Gestão de participantes

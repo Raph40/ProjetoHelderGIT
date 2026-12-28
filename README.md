@@ -1,54 +1,63 @@
 # ProjetoHelderGIT
 
-A Python application for managing events, participants, and generating certificates.
+Uma aplicação Python para gerir eventos, participantes e gerar certificados.
 
-This project provides a web interface for organizing and participating in events. It allows users to register, log in, view events, purchase tickets, and download participation certificates. Organizers can create, edit, and manage events and their associated activities.
+Este projeto disponibiliza uma interface web para organizar e participar em eventos. Permite aos utilizadores registar-se, iniciar sessão, consultar eventos, comprar bilhetes e descarregar certificados de participação. Os organizadores podem criar, editar e gerir eventos, bem como as respetivas atividades.
 
-## Tech Stack
+## Tecnologias utilizadas
 
-* Python
-* Flask (Web framework)
-* PyMongo (MongoDB driver)
-* ReportLab (PDF generation)
-* Fitz (PDF manipulation)
-* Transformers (Sentiment analysis)
-* Googletrans (Translation)
-* Werkzeug (Password hashing)
-* QR Code generation
+- **Python**
+- **Flask** – Framework web.
+- **PyMongo** – Driver para MongoDB.
+- **ReportLab** – Geração de documentos PDF.
+- **Fitz** – Manipulação de documentos PDF.
+- **Transformers** – Análise de sentimentos.
+- **Googletrans** – Tradução.
+- **Werkzeug** – Proteção e codificação de palavras-passe.
+- **QR Code** – Geração de códigos QR.
 
-## Quick Start
+## Instalação e execução
 
-1. **Install Dependencies:**
- ```bash
- pip install -r requirements.txt
- ```
- (Note: `requirements.txt` is not provided in the source, so this command is inferred.)
+### 1. Instalar as dependências
 
-2. **Set up MongoDB:** Ensure a MongoDB instance is running on `localhost:27017`.
-
-3. **Run the Application:**
- ```bash
- python Serviços.py
- ```
-
-## Project Structure
-
+```bash
+pip install -r requirements.txt
 ```
+
+> **Nota:** O ficheiro `requirements.txt` não está incluído no código-fonte original.
+
+### 2. Configurar o MongoDB
+
+Garantir que existe uma instância do MongoDB em execução no endereço:
+
+```text
+localhost:27017
+```
+
+### 3. Executar a aplicação
+
+```bash
+python Serviços.py
+```
+
+## Estrutura do projeto
+
+```text
 .
 ├── static/
-│ └── styles.css
+│   └── styles.css
 ├── templates/
-│ ├── AdicionarEventos.html
-│ ├── ComprarBilhete.html
-│ ├── EditarEventos.html
-│ ├── EntrarEvento.html
-│ ├── EventosDecorrer.html
-│ ├── EventosFinalizados.html
-│ ├── PaginaPDFs.html
-│ ├── index_Aluno.html
-│ ├── index_organizador.html
-│ ├── login.html
-│ └── register.html
+│   ├── AdicionarEventos.html
+│   ├── ComprarBilhete.html
+│   ├── EditarEventos.html
+│   ├── EntrarEvento.html
+│   ├── EventosDecorrer.html
+│   ├── EventosFinalizados.html
+│   ├── PaginaPDFs.html
+│   ├── index_Aluno.html
+│   ├── index_organizador.html
+│   ├── login.html
+│   └── register.html
 ├── AtividadesOOP.py
 ├── Connects.py
 ├── CriarPDF.py
@@ -58,14 +67,54 @@ This project provides a web interface for organizing and participating in events
 └── Serviços.py
 ```
 
-## Key Concepts
+## Principais funcionalidades e conceitos
 
-* **Event Management (`EventosOOP.py`, `Serviços.py`):** The `Evento` class models an event with properties like name, description, dates, capacity, and associated activities. The `Serviços.py` file handles the creation, retrieval, and modification of these events in the MongoDB database.
-* **User Authentication and Roles (`Serviços.py`):** Flask-Login is used for user authentication. Users have roles ('aluno' or 'organizador'), which determine their access to different parts of the application. Password hashing is handled by Werkzeug.
-* **PDF Certificate Generation (`CriarPDF.py`, `QRparaPDF.py`):** Two modules are responsible for generating PDF certificates. `CriarPDF.py` uses `fitz` to create certificates with specific layouts, while `QRparaPDF.py` uses `reportlab` for a different certificate generation approach.
-* **Database Interaction (`Connects.py`, `Serviços.py`):** The `Conexao` class in `Connects.py` establishes and manages the connection to a MongoDB database. It defines collections for events (`TrabalhoHelder_Eventos`) and users (`TrabalhoHelder_Utilizadores`). `Serviços.py` uses this connection to perform CRUD operations.
-* **Participant Handling (`ParticipanteOOP.py`, `Serviços.py`):** The `Participante` class represents a participant with details like name, age, NIF, and phone number. It also includes functionality for generating access codes and handling comments, with sentiment analysis applied to comments.
+### Gestão de eventos
+**Ficheiros:** `EventosOOP.py`, `Serviços.py`
 
-## License
+A classe `Evento` representa um evento e contém propriedades como nome, descrição, datas, capacidade e atividades associadas.
 
-This project does not appear to have a LICENSE file.
+O ficheiro `Serviços.py` é responsável pela criação, consulta e alteração dos eventos na base de dados MongoDB.
+
+### Autenticação e gestão de utilizadores
+**Ficheiro:** `Serviços.py`
+
+É utilizado o Flask-Login para gerir a autenticação dos utilizadores.
+
+A aplicação contempla dois tipos de utilizadores:
+
+- **Aluno:** Pode consultar eventos, participar e adquirir bilhetes.
+- **Organizador:** Pode criar, editar e gerir eventos e respetivas atividades.
+
+A proteção das palavras-passe é feita através do Werkzeug.
+
+### Geração de certificados em PDF
+**Ficheiros:** `CriarPDF.py`, `QRparaPDF.py`
+
+A aplicação disponibiliza funcionalidades para gerar certificados de participação em formato PDF.
+
+- `CriarPDF.py` utiliza Fitz para criar certificados com disposições específicas.
+- `QRparaPDF.py` utiliza ReportLab para gerar documentos PDF e integrar códigos QR.
+
+### Ligação à base de dados
+**Ficheiros:** `Connects.py`, `Serviços.py`
+
+A classe `Conexao`, definida em `Connects.py`, estabelece e gere a ligação à base de dados MongoDB.
+
+São utilizadas as seguintes coleções:
+
+- `TrabalhoHelder_Eventos`
+- `TrabalhoHelder_Utilizadores`
+
+O ficheiro `Serviços.py` utiliza esta ligação para executar operações CRUD (criação, consulta, atualização e eliminação de dados).
+
+### Gestão de participantes
+**Ficheiros:** `ParticipanteOOP.py`, `Serviços.py`
+
+A classe `Participante` representa um participante e contém informações como nome, idade, NIF e número de telefone.
+
+Inclui também funcionalidades para gerar códigos de acesso e gerir comentários, sendo aplicada análise de sentimentos aos comentários através da biblioteca Transformers.
+
+## Licença
+
+Este projeto não inclui um ficheiro `LICENSE`. Consequentemente, não está especificada qualquer licença para a utilização, modificação ou distribuição do código-fonte.
